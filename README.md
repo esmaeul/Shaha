@@ -1,4 +1,4 @@
-# vCard_StarWood 📱
+# vCard_SHAHA 📱
 
 بطاقة أعمال رقمية ثنائية اللغة (عربي / إنجليزي) تفاعلية مع توليد كود QR تلقائي، ودعم كامل للواتساب، البريد الإلكتروني، الاتصال المباشر، الموقع الجغرافي، والسجل التجاري المعتمد.
 
@@ -56,8 +56,8 @@ vCard_StarWood/
     "company_en": "Company Name"
   },
   "contact": {
-    "phone": "+966501234567",
-    "whatsapp": "966501234567",
+    "phone": "+000",
+    "whatsapp": "0000",
     "email": "info@example.com"
   }
 }
@@ -71,4 +71,4 @@ vCard_StarWood/
 2. ادخل على **Settings** > **Pages**.
 3. في قسم **Build and deployment**، اختر **GitHub Actions** (سيتم استخدام ملف `static.yml` تلقائياً) أو اختر **Deploy from a branch** على فرع `main`.
 4. سيظهر رابط موقعك المباشر:
-   `https://YOUR_USERNAME.github.io/vCard_StarWood/`
+   `https://YOUR_USERNAME.github.io/vCard_SHAHA/`
