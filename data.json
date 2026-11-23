@@ -1,0 +1,36 @@
+{
+  "personal": {
+    "name_ar": "....",
+    "name_en": ".....",
+    "title_ar": "مستشار تطوير أعمال",
+    "title_en": "Business Development Consultant",
+    "company_ar": "........",
+    "company_en": "........",
+    "bio_ar": "مختص في إدارة الأعمال والشراكات الاستراتيجية وتقديم حلول التطوير التجاري والتقني.",
+    "bio_en": "Specialist in business management, strategic partnerships, and commercial solutions."
+  },
+  "contact": {
+    "phone": "+00000000000",
+    "whatsapp": "00000000000",
+    "email": "info@1.com",
+    "website": "https://1.com"
+  },
+  "location": {
+    "name_ar": "طريق الملك فهد، الرياض، المملكة العربية السعودية",
+    "name_en": "King Fahd Road, Riyadh, Saudi Arabia",
+    "map_url": "https://maps.google.com/?q=Riyadh"
+  },
+  "commercial_registration": {
+    "number": "00000000000",
+    "label_ar": "السجل التجاري",
+    "label_en": "Commercial Registration",
+    "issue_date_ar": "الرياض - موثق ومعتمد",
+    "issue_date_en": "Riyadh - Verified & Certified",
+    "image": "commercial-registration.png"
+  },
+  "social": {
+    "linkedin": "https://linkedin.com",
+    "twitter": "https://twitter.com",
+    "instagram": "https://instagram.com"
+  }
+}

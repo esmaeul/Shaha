@@ -1,0 +1,405 @@
+/* ==========================================================================
+   vCard StarWood - Stylesheet
+   Bilingual Digital Business Card (RTL/LTR Support)
+   ========================================================================== */
+
+:root {
+  --bg-primary: #0a0f1d;
+  --bg-secondary: #121a2f;
+  --card-bg: rgba(18, 26, 47, 0.85);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-accent: #10b981;
+  --whatsapp-color: #25d366;
+  --whatsapp-hover: #1ebd5a;
+  --email-color: #2563eb;
+  --email-hover: #1d4ed8;
+  --call-color: #334155;
+  --call-hover: #475569;
+  --vcard-gradient: linear-gradient(135deg, #059669, #0d9488);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --font-arabic: 'Cairo', system-ui, sans-serif;
+  --font-english: 'Inter', system-ui, sans-serif;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-arabic);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 12px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* LTR English override */
+body[dir="ltr"] {
+  font-family: var(--font-english);
+}
+
+/* Background Glowing Orbs */
+.bg-glow-1, .bg-glow-2 {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-glow-1 {
+  width: 300px;
+  height: 300px;
+  top: -80px;
+  left: -80px;
+  background: rgba(16, 185, 129, 0.12);
+}
+.bg-glow-2 {
+  width: 320px;
+  height: 320px;
+  bottom: -80px;
+  right: -80px;
+  background: rgba(37, 99, 235, 0.12);
+}
+
+/* Main Card Container */
+.card-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+
+/* Top Toolbar: Language Switcher & QR Trigger */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.lang-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--card-border);
+  color: var(--text-main);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+.lang-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.qr-top-btn {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: var(--text-accent);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+.qr-top-btn:hover {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+/* Avatar / Logo Section */
+.avatar-section {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 16px;
+}
+.avatar-img, .avatar-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+.avatar-fallback {
+  background: linear-gradient(135deg, #10b981, #0284c7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 800;
+  color: #fff;
+}
+.status-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  background: #10b981;
+  border-radius: 50%;
+  border: 3px solid var(--bg-primary);
+}
+
+/* Profile Text */
+.profile-name {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.profile-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-accent);
+  margin-bottom: 2px;
+}
+.profile-company {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.profile-bio {
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.6;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--card-border);
+  margin-bottom: 18px;
+}
+
+/* Action Buttons Container */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Base Action Button */
+.btn-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 18px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: var(--transition);
+  cursor: pointer;
+  border: none;
+}
+.btn-action:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+.btn-action:active {
+  transform: scale(0.98);
+}
+.btn-action-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.btn-action-left svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+.btn-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.2);
+  font-weight: 500;
+}
+
+/* Button Variants */
+.btn-whatsapp {
+  background: var(--whatsapp-color);
+  box-shadow: 0 8px 20px -4px rgba(37, 211, 102, 0.35);
+}
+.btn-email {
+  background: var(--email-color);
+  box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.35);
+}
+.btn-call {
+  background: var(--call-color);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.btn-call .btn-phone-num {
+  font-family: monospace;
+  font-size: 12px;
+  direction: ltr;
+}
+.btn-vcard {
+  background: var(--vcard-gradient);
+  box-shadow: 0 10px 25px -4px rgba(5, 150, 105, 0.4);
+}
+.btn-location {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--card-border);
+  color: #cbd5e1;
+}
+.btn-location:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Commercial Registration Section */
+.cr-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.cr-box:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--text-accent);
+}
+.cr-info {
+  text-align: start;
+}
+.cr-title {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.cr-number {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-accent);
+  font-family: monospace;
+  letter-spacing: 1px;
+}
+.cr-tag {
+  font-size: 10px;
+  padding: 4px 8px;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--text-accent);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* QR Code Section (Bottom preview) */
+.qr-card-section {
+  margin-top: 20px;
+  padding: 18px;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  color: #0f172a;
+  text-align: center;
+}
+.qr-title-box {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+.qr-canvas-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+.qr-canvas-wrapper canvas {
+  width: 150px !important;
+  height: 150px !important;
+  border-radius: 8px;
+}
+.qr-hint {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 10px;
+}
+
+/* Footer */
+.card-footer {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Modal Popup */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition);
+}
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-content {
+  background: var(--bg-secondary);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  transform: translateY(20px);
+  transition: var(--transition);
+}
+.modal-overlay.active .modal-content {
+  transform: translateY(0);
+}
+.modal-close-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin-top: 16px;
+  font-weight: 600;
+}

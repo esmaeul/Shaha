@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>vCard Shaha - بطاقة العمل الرقمية</title>
+  
+  <!-- خطوط Google Fonts: Cairo للعربية و Inter للإنجليزية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- ملف التنسيقات الرئيسي -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- إضاءة خلفية جمالية -->
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- الحاوية المركزية للبطاقة -->
+  <main class="card-wrapper">
+    
+    <!-- الشريط العلوي: زر تغيير اللغة وزر القفز لرمز QR -->
+    <header class="top-bar">
+      <button class="lang-btn" onclick="toggleLanguage()" title="تبديل اللغة / Switch Language">
+        <span>🌐</span>
+        <span id="lang-btn-text">English</span>
+      </button>
+
+      <button class="qr-top-btn" onclick="scrollToQr()" title="عرض رمز QR">
+        <span>⚡</span>
+        <span id="qr-top-text">رمز الـ QR</span>
+      </button>
+    </header>
+
+    <!-- صورة البروفايل أو الشعار -->
+    <section class="avatar-section">
+      <div id="avatar-fallback" class="avatar-fallback">★</div>
+      <div class="status-badge" title="Online / متاح"></div>
+    </section>
+
+    <!-- النصوص التعريفية للبروفايل -->
+    <section>
+      <h1 id="profile-name" class="profile-name">محمد الأحمد</h1>
+      <p id="profile-title" class="profile-title">مستشار تطوير أعمال</p>
+      <p id="profile-company" class="profile-company">شركة ستاروود للأعمال</p>
+      <p id="profile-bio" class="profile-bio">
+        مختص في إدارة الأعمال والشراكات الاستراتيجية وتقديم حلول التطوير التجاري والتقني.
+      </p>
+    </section>
+
+    <!-- أزرار الإجراءات التفاعلية -->
+    <section class="action-buttons">
+      
+      <!-- زر الواتساب التفاعلي -->
+      <a id="btn-whatsapp" href="#" target="_blank" class="btn-action btn-whatsapp">
+        <div class="btn-action-left">
+          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          <span id="chat-btn-text">محادثة واتساب مباشرة</span>
+        </div>
+        <span id="chat-badge" class="btn-badge">دردشة 💬</span>
+      </a>
+
+      <!-- زر البريد الإلكتروني -->
+      <a id="btn-email" href="#" class="btn-action btn-email">
+        <div class="btn-action-left">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span id="email-btn-text">إرسال بريد إلكتروني</span>
+        </div>
+        <span id="email-badge" class="btn-badge">مراسلة ✉️</span>
+      </a>
+
+      <!-- زر الاتصال الهاتفي المباشر -->
+      <a id="btn-phone" href="#" class="btn-action btn-call">
+        <div class="btn-action-left">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <span id="call-btn-text">اتصال هاتفي</span>
+        </div>
+        <span id="phone-number-display" class="btn-phone-num">+966 50 123 4567</span>
+      </a>
+
+      <!-- زر حفظ جهة الاتصال (Add Contact / vCard) -->
+      <button onclick="downloadVCard()" class="btn-action btn-vcard">
+        <div class="btn-action-left">
+          <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          <span id="vcard-btn-text">حفظ في جهات الاتصال (Add Contact)</span>
+        </div>
+        <span>💾</span>
+      </button>
+
+      <!-- زر الموقع والخريطة -->
+      <a id="btn-location" href="#" target="_blank" class="btn-action btn-location">
+        <div class="btn-action-left">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span id="location-btn-text">الموقع على الخريطة</span>
+        </div>
+        <span id="location-badge" class="btn-badge">خرائط جوجل 📍</span>
+      </a>
+
+    </section>
+
+    <!-- صندوق السجل التجاري المعتمد -->
+    <section class="cr-box" onclick="openCrModal()" title="انقر لعرض تفاصيل السجل التجاري">
+      <div class="cr-info">
+        <div id="cr-label" class="cr-title">السجل التجاري</div>
+        <div id="cr-number" class="cr-number">1010894562</div>
+      </div>
+      <div id="cr-tag" class="cr-tag">موثق ومعتمد ✓</div>
+    </section>
+
+    <!-- بطاقة كود الـ QR המدمجة في الأسفل -->
+    <section id="qr-section" class="qr-card-section">
+      <div id="qr-title" class="qr-title-box">امسح رمز QR للحفظ المباشر</div>
+      <div class="qr-canvas-wrapper" id="qrcode"></div>
+      <p id="qr-hint" class="qr-hint">وجّه كاميرا هاتفك لحفظ جهة الاتصال أو فتح البطاقة</p>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="card-footer">
+      <span id="footer-text">بطاقة عمل رقمية تفاعلية</span>
+      <span style="color: #10b981; font-weight: 700;">StarWood</span>
+    </footer>
+
+  </main>
+
+  <!-- نافذة منبثقة للسجل التجاري (Modal) -->
+  <div id="cr-modal" class="modal-overlay" onclick="closeCrModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <h3 style="margin-bottom: 12px; font-size: 16px; font-weight: 800;">السجل التجاري المعتمد</h3>
+      <p style="font-size: 13px; color: #94a3b8; margin-bottom: 16px;">شركة ستاروود للأعمال - موثقة ومعتمدة رسمياً</p>
+      
+      <!-- صورة أو إطار وثيقة السجل التجاري -->
+      <div style="background: rgba(255,255,255,0.05); border: 2px dashed #10b981; border-radius: 12px; padding: 24px; margin-bottom: 16px;">
+        <div style="font-size: 40px; margin-bottom: 8px;">📜</div>
+        <div style="font-weight: 800; font-size: 18px; color: #10b981; letter-spacing: 2px;">1010894562</div>
+        <div style="font-size: 11px; color: #cbd5e1; margin-top: 6px;">وزارة التجارة - المملكة العربية السعودية</div>
+      </div>
+
+      <button id="modal-close-btn" class="modal-close-btn" onclick="closeCrModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- سكربت توليد QR والتحكم في التطبيق -->
+  <script src="qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
