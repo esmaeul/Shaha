@@ -1,13 +1,13 @@
 /**
- * vCard StarWood - Bilingual Digital Business Card Engine
+ * vCard SHAHA - Bilingual Digital Business Card Engine
  * Supports: Arabic (RTL) / English (LTR), dynamic data.json, QR generation & vCard download.
  */
 
 // Embedded default data (ensures immediate local functionality without HTTP server)
 const FALLBACK_DATA = {
   personal: {
-    name_ar: "محمد الأحمد",
-    name_en: "Mohammed Al-Ahmad",
+    name_ar: ".....",
+    name_en: ".........",
     title_ar: "مستشار تطوير أعمال",
     title_en: "Business Development Consultant",
     company_ar: "شركة ستاروود للأعمال",
@@ -16,10 +16,10 @@ const FALLBACK_DATA = {
     bio_en: "Specialist in business management, strategic partnerships, and commercial solutions."
   },
   contact: {
-    phone: "+966501234567",
-    whatsapp: "966501234567",
-    email: "info@starwood.com",
-    website: "https://starwood.com"
+    phone: "0000000",
+    whatsapp: "00000000",
+    email: "info@1.com",
+    website: "https://1.com"
   },
   location: {
     name_ar: "طريق الملك فهد، الرياض، المملكة العربية السعودية",
@@ -27,7 +27,7 @@ const FALLBACK_DATA = {
     map_url: "https://maps.google.com/?q=Riyadh"
   },
   commercial_registration: {
-    number: "1010894562",
+    number: "00000000000",
     label_ar: "السجل التجاري",
     label_en: "Commercial Registration",
     issue_date_ar: "الرياض - موثق ومعتمد",
