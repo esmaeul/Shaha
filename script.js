@@ -10,8 +10,8 @@ const FALLBACK_DATA = {
     name_en: ".........",
     title_ar: "مستشار تطوير أعمال",
     title_en: "Business Development Consultant",
-    company_ar: "شركة ستاروود للأعمال",
-    company_en: "StarWood Business Co.",
+    company_ar: "000000",
+    company_en: "000000000",
     bio_ar: "مختص في إدارة الأعمال والشراكات الاستراتيجية وتقديم حلول التطوير التجاري والتقني.",
     bio_en: "Specialist in business management, strategic partnerships, and commercial solutions."
   },
