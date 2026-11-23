@@ -67,7 +67,7 @@ vCard_StarWood/
 
 ## 🚀 النشر على GitHub Pages
 
-1. ارفع هذا المجلد إلى مستودعك على GitHub باسم `vCard_StarWood`.
+1. ارفع هذا المجلد إلى مستودعك على GitHub باسم `vCard_SHAHA`.
 2. ادخل على **Settings** > **Pages**.
 3. في قسم **Build and deployment**، اختر **GitHub Actions** (سيتم استخدام ملف `static.yml` تلقائياً) أو اختر **Deploy from a branch** على فرع `main`.
 4. سيظهر رابط موقعك المباشر:
