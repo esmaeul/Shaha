@@ -70,7 +70,7 @@ body {
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
-    font-family: var(--font-ar);
+    font-family: var(--font-ar), var(--font-en);
     background-color: var(--bg-main);
     color: var(--text-primary);
     overflow-x: hidden;
@@ -302,6 +302,20 @@ body {
     border-color: var(--text-accent);
 }
 
+.lang-toggle {
+    font-family: var(--font-en);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    width: auto;
+    min-width: 36px;
+    padding: 0 10px;
+}
+
+html[dir="ltr"] body {
+    font-family: var(--font-en), var(--font-ar);
+}
+
 /* Profile Header Section */
 .profile-header {
     text-align: center;
@@ -399,18 +413,23 @@ body.light-mode .logo-letters {
     display: block;
     width: 100%;
     text-align: center;
-    font-family: var(--font-en);
-    font-size: 1.55rem;
+    font-family: var(--font-ar), var(--font-en);
+    font-size: 1.5rem;
     font-weight: 800;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
     background: linear-gradient(90deg, #ffffff 0%, #64ffda 50%, #ffffff 100%);
     background-size: 200% 200%;
     animation: animateGradient 12s ease-in-out infinite;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 4px;
-    direction: ltr !important;
-    unicode-bidi: isolate;
+    unicode-bidi: plaintext;
+}
+
+html[dir="ltr"] .company-name {
+    font-family: var(--font-en), var(--font-ar);
+    font-size: 1.55rem;
+    letter-spacing: 0.5px;
 }
 
 body.light-mode .company-name {
@@ -438,13 +457,18 @@ body.light-mode .company-name {
     display: block;
     width: 100%;
     text-align: center;
-    font-family: var(--font-en);
-    font-size: 0.92rem;
+    font-family: var(--font-ar), var(--font-en);
+    font-size: 0.95rem;
     font-weight: 500;
     color: var(--text-secondary);
+    letter-spacing: 0;
+    unicode-bidi: plaintext;
+}
+
+html[dir="ltr"] .person-title {
+    font-family: var(--font-en), var(--font-ar);
+    font-size: 0.92rem;
     letter-spacing: 1px;
-    direction: ltr !important;
-    unicode-bidi: isolate;
 }
 
 .ltr-text {
@@ -530,6 +554,10 @@ body.light-mode .company-name {
     background: var(--item-bg-hover);
     border-color: rgba(0, 245, 212, 0.3);
     transform: translateX(-3px);
+}
+
+html[dir="ltr"] .detail-card:hover {
+    transform: translateX(3px);
 }
 
 .detail-icon {
@@ -635,7 +663,7 @@ body.light-mode .company-name {
     border: 1px solid var(--text-accent);
     background: linear-gradient(135deg, rgba(0, 245, 212, 0.2) 0%, rgba(67, 97, 238, 0.3) 100%);
     color: var(--text-primary);
-    font-family: var(--font-ar);
+    font-family: var(--font-ar), var(--font-en);
     font-size: 0.95rem;
     font-weight: 700;
     cursor: pointer;
@@ -722,6 +750,11 @@ body.light-mode .company-name {
     font-size: 1.5rem;
     cursor: pointer;
     line-height: 1;
+}
+
+html[dir="ltr"] .modal-close {
+    left: auto;
+    right: 14px;
 }
 
 .modal-close:hover {
@@ -872,6 +905,13 @@ body.light-mode .company-name {
         height: 34px;
         border-radius: 10px;
         font-size: 0.88rem;
+    }
+
+    .lang-toggle {
+        width: auto;
+        min-width: 34px;
+        padding: 0 8px;
+        font-size: 0.74rem;
     }
 
     .profile-header {

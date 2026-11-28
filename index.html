@@ -37,13 +37,16 @@
                     <span class="status-text" id="status-text">بطاقة موثقة</span>
                 </div>
                 <div class="top-controls">
+                    <button class="icon-btn lang-toggle" id="lang-btn" onclick="toggleLanguage()" title="Switch to English">
+                        <span id="lang-btn-text">EN</span>
+                    </button>
                     <button class="icon-btn" id="qr-btn" onclick="openQRModal()" title="رمز QR">
                         <i class="fas fa-qrcode"></i>
                     </button>
                     <button class="icon-btn" id="share-btn" onclick="shareCard()" title="مشاركة الكارت">
                         <i class="fas fa-share-nodes"></i>
                     </button>
-                    <button class="icon-btn theme-toggle" onclick="toggleDarkMode()" title="تغيير المظهر">
+                    <button class="icon-btn theme-toggle" id="theme-btn" onclick="toggleDarkMode()" title="تغيير المظهر">
                         <i class="fas fa-moon" id="dark-mode-icon"></i>
                     </button>
                 </div>
@@ -57,24 +60,24 @@
                         <span class="logo-letters">SH</span>
                     </div>
                 </div>
-                <h1 class="company-name" id="company">Middle School In Khobar</h1>
+                <h1 class="company-name" id="company">مدرسة متوسطة بالخبر</h1>
                 <h2 class="person-name" id="name">شاهه الدليجان</h2>
-                <p class="person-title" id="title">Teacher</p>
+                <p class="person-title" id="title">معلمة</p>
             </div>
 
             <!-- Quick Action Grid -->
             <div class="quick-actions-bar">
                 <a id="quick-whatsapp" href="https://wa.me/966000000000" target="_blank" class="quick-action-item whatsapp" title="تواصل عبر الواتساب">
                     <i class="fab fa-whatsapp"></i>
-                    <span>واتساب</span>
+                    <span id="quick-whatsapp-text">واتساب</span>
                 </a>
-                <a id="quick-email" href="#" class="quick-action-item email" title="إرسال بريد">
+                <a id="quick-email" href="mailto:info@d.sa" class="quick-action-item email" title="إرسال بريد">
                     <i class="fas fa-paper-plane"></i>
-                    <span>البريد</span>
+                    <span id="quick-email-text">البريد</span>
                 </a>
                 <a id="quick-website" href="#" target="_blank" class="quick-action-item website" title="زيارة الموقع">
                     <i class="fas fa-globe"></i>
-                    <span>الموقع</span>
+                    <span id="quick-website-text">الموقع</span>
                 </a>
             </div>
 
@@ -88,9 +91,9 @@
                     </div>
                     <div class="detail-content">
                         <span class="detail-label" id="label-email">البريد الإلكتروني الرئيسي</span>
-                        <a id="email" href="#" target="_blank" class="detail-value ltr">info@d.sa</a>
+                        <a id="email" href="mailto:info@d.sa" target="_blank" class="detail-value ltr">info@d.sa</a>
                     </div>
-                    <button class="copy-btn" onclick="copyText('email-val')" title="نسخ البريد">
+                    <button class="copy-btn" id="copy-email-btn" onclick="copyText('email-val')" title="نسخ البريد">
                         <i class="far fa-copy"></i>
                     </button>
                 </div>
@@ -104,7 +107,7 @@
                         <span class="detail-label" id="label-website">الموقع الإلكتروني</span>
                         <a id="website" href="#" target="_blank" class="detail-value ltr"></a>
                     </div>
-                    <button class="copy-btn" onclick="copyText('website-val')" title="نسخ الرابط">
+                    <button class="copy-btn" id="copy-website-btn" onclick="copyText('website-val')" title="نسخ الرابط">
                         <i class="far fa-copy"></i>
                     </button>
                 </div>
@@ -118,7 +121,7 @@
                         <span class="detail-label" id="label-whatsapp">الواتساب</span>
                         <a id="whatsapp" href="https://wa.me/966000000000" target="_blank" class="detail-value ltr">+966000000000</a>
                     </div>
-                    <button class="copy-btn" onclick="copyText('whatsapp-val')" title="نسخ الرقم">
+                    <button class="copy-btn" id="copy-whatsapp-btn" onclick="copyText('whatsapp-val')" title="نسخ الرقم">
                         <i class="far fa-copy"></i>
                     </button>
                 </div>
@@ -135,7 +138,7 @@
 
             <!-- Footer Badge -->
             <div class="card-footer">
-                <span id="footer-text">شاهه الدليجان © 2026 | Shaha Digital Card</span>
+                <span id="footer-text">شاهه الدليجان © 2026 | البطاقة الرقمية</span>
             </div>
         </article>
     </main>
@@ -146,13 +149,13 @@
             <button class="modal-close" onclick="closeQRModalDirect()">&times;</button>
             <div class="modal-header">
                 <i class="fas fa-qrcode modal-icon"></i>
-                <h3>امسح الكود للتواصل</h3>
-                <p>امسح الكاميرا للحصول على بيانات الاتصال فوراً</p>
+                <h3 id="qr-modal-title">امسح الكود للتواصل</h3>
+                <p id="qr-modal-desc">امسح الكاميرا للحصول على بيانات الاتصال فوراً</p>
             </div>
             <div class="qr-container">
                 <img id="qr-image" src="qr-code.png" alt="رمز QR للتواصل">
             </div>
-            <button class="modal-btn" onclick="closeQRModalDirect()">إغلاق</button>
+            <button class="modal-btn" id="qr-modal-close-btn" onclick="closeQRModalDirect()">إغلاق</button>
         </div>
     </div>
 

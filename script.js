@@ -1,25 +1,111 @@
-// Shaha El-Dligan - 2026 Interactive Digital Card Script
+// Shaha El-Dligan - 2026 Bilingual (AR/EN) Interactive Digital Card Script
 
 const DEFAULT_DATA = {
-    School: 'Middle School In Khobar',
-    name: 'شاهه الدليجان',
-    nameEn: 'Shaha El-Dligan',
-    title: 'Teacher',
     email: 'info@d.sa',
     website: '',
     whatsapp: '+966000000000',
     qrCode: 'qr-code.png',
-    statusBadge: 'بطاقة موثقة',
-    whatsappLabel: 'الواتساب',
-    emailLabel: 'البريد الإلكتروني الرئيسي',
-    websiteLabel: 'الموقع الإلكتروني',
-    vcardBtnText: 'تحميل vCard',
-    footer: 'شاهه الدليجان © 2026 | Shaha Digital Card'
+    ar: {
+        pageTitle: 'شاهه الدليجان | البطاقة الرقمية',
+        School: 'مدرسة متوسطة بالخبر',
+        name: 'شاهه الدليجان',
+        title: 'معلمة',
+        statusBadge: 'بطاقة موثقة',
+        whatsappLabel: 'الواتساب',
+        emailLabel: 'البريد الإلكتروني الرئيسي',
+        websiteLabel: 'الموقع الإلكتروني',
+        vcardBtnText: 'تحميل vCard',
+        footer: 'شاهه الدليجان © 2026 | البطاقة الرقمية'
+    },
+    en: {
+        pageTitle: 'Shaha El-Dligan | Digital Card',
+        School: 'Middle School In Khobar',
+        name: 'Shaha El-Dligan',
+        title: 'Teacher',
+        statusBadge: 'Verified Card',
+        whatsappLabel: 'WhatsApp',
+        emailLabel: 'Primary Email',
+        websiteLabel: 'Website',
+        vcardBtnText: 'Save vCard',
+        footer: 'Shaha El-Dligan © 2026 | Digital Card'
+    }
 };
 
-let elements = { ...DEFAULT_DATA };
+const UI_STRINGS = {
+    ar: {
+        langBtnText: 'EN',
+        langBtnTitle: 'Switch to English',
+        qrBtnTitle: 'رمز QR',
+        shareBtnTitle: 'مشاركة الكارت',
+        themeBtnTitle: 'تغيير المظهر',
+        logoAriaLabel: 'شعار شاهه الدليجان SH',
+        quickWhatsapp: 'واتساب',
+        quickWhatsappTitle: 'تواصل عبر الواتساب',
+        quickEmail: 'البريد',
+        quickEmailTitle: 'إرسال بريد',
+        quickWebsite: 'الموقع',
+        quickWebsiteTitle: 'زيارة الموقع',
+        copyEmailTitle: 'نسخ البريد',
+        copyWebsiteTitle: 'نسخ الرابط',
+        copyWhatsappTitle: 'نسخ الرقم',
+        qrModalTitle: 'امسح الكود للتواصل',
+        qrModalDesc: 'امسح الكاميرا للحصول على بيانات الاتصال فوراً',
+        qrModalClose: 'إغلاق',
+        qrImageAlt: 'رمز QR للتواصل',
+        copyLabels: {
+            'whatsapp-val': 'رقم الواتساب',
+            'email-val': 'البريد الإلكتروني',
+            'website-val': 'رابط الموقع'
+        },
+        copySuccess: (label) => `تم نسخ ${label} بنجاح!`,
+        copyError: 'تعذر النسخ تلقائياً',
+        shareCopied: 'تم نسخ رابط الكارت للحافظة!',
+        vcardSuccess: (name) => `تم تحميل كارت ${name} (vCard) بنجاح!`
+    },
+    en: {
+        langBtnText: 'AR',
+        langBtnTitle: 'التبديل للعربية',
+        qrBtnTitle: 'QR Code',
+        shareBtnTitle: 'Share Card',
+        themeBtnTitle: 'Toggle Theme',
+        logoAriaLabel: 'Shaha El-Dligan SH Logo',
+        quickWhatsapp: 'WhatsApp',
+        quickWhatsappTitle: 'Chat on WhatsApp',
+        quickEmail: 'Email',
+        quickEmailTitle: 'Send Email',
+        quickWebsite: 'Website',
+        quickWebsiteTitle: 'Visit Website',
+        copyEmailTitle: 'Copy Email',
+        copyWebsiteTitle: 'Copy URL',
+        copyWhatsappTitle: 'Copy Number',
+        qrModalTitle: 'Scan to Connect',
+        qrModalDesc: 'Scan with your camera to get contact details instantly',
+        qrModalClose: 'Close',
+        qrImageAlt: 'Contact QR Code',
+        copyLabels: {
+            'whatsapp-val': 'WhatsApp number',
+            'email-val': 'Email address',
+            'website-val': 'Website URL'
+        },
+        copySuccess: (label) => `${label} copied successfully!`,
+        copyError: 'Failed to copy automatically',
+        shareCopied: 'Card link copied to clipboard!',
+        vcardSuccess: (name) => `${name} vCard downloaded successfully!`
+    }
+};
+
+let rawData = structuredClone(DEFAULT_DATA);
+let currentLang = 'ar';
+let elements = {};
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Determine initial language (?lang=en|ar or saved preference)
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    const savedLang = localStorage.getItem('shaha_lang');
+    currentLang = (urlLang === 'en' || urlLang === 'ar')
+        ? urlLang
+        : (savedLang === 'en' ? 'en' : 'ar');
+
     // Check saved theme
     const savedTheme = localStorage.getItem('shaha_theme');
     if (savedTheme === 'light') {
@@ -34,6 +120,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize 3D Parallax Tilt Effect
     init3DTilt();
 
+    // Render defaults immediately, then load data.json
+    renderCard();
+
     fetch('data.json')
         .then(response => {
             if (!response.ok) {
@@ -42,33 +131,65 @@ document.addEventListener('DOMContentLoaded', () => {
             return response.json();
         })
         .then(data => {
-            applyCardData(data);
+            rawData = normalizeData(data);
+            renderCard();
         })
         .catch(error => {
             console.warn('تم استخدام البيانات الافتراضية:', error);
-            applyCardData(DEFAULT_DATA);
+            rawData = structuredClone(DEFAULT_DATA);
+            renderCard();
         });
 });
 
-function applyCardData(data) {
-    elements = {
-        School: data.School || data.company || DEFAULT_DATA.School,
-        name: data.name || DEFAULT_DATA.name,
-        nameEn: data.nameEn || DEFAULT_DATA.nameEn,
-        title: data.title || DEFAULT_DATA.title,
+function normalizeData(data) {
+    return {
         email: data.email !== undefined ? data.email : DEFAULT_DATA.email,
         website: data.website !== undefined ? data.website : DEFAULT_DATA.website,
         whatsapp: data.whatsapp !== undefined ? data.whatsapp : DEFAULT_DATA.whatsapp,
-        qrCode: data.qrCode || '',
-        statusBadge: data.statusBadge || DEFAULT_DATA.statusBadge,
-        whatsappLabel: data.whatsappLabel || DEFAULT_DATA.whatsappLabel,
-        emailLabel: data.emailLabel || DEFAULT_DATA.emailLabel,
-        websiteLabel: data.websiteLabel || DEFAULT_DATA.websiteLabel,
-        vcardBtnText: data.vcardBtnText || DEFAULT_DATA.vcardBtnText,
-        footer: data.footer || DEFAULT_DATA.footer
+        qrCode: data.qrCode !== undefined ? data.qrCode : DEFAULT_DATA.qrCode,
+        ar: {
+            ...DEFAULT_DATA.ar,
+            ...(data.ar || {}),
+            School: (data.ar && data.ar.School) || data.School || DEFAULT_DATA.ar.School,
+            name: (data.ar && data.ar.name) || data.name || DEFAULT_DATA.ar.name,
+            title: (data.ar && data.ar.title) || data.title || DEFAULT_DATA.ar.title
+        },
+        en: {
+            ...DEFAULT_DATA.en,
+            ...(data.en || {}),
+            School: (data.en && data.en.School) || data.School || DEFAULT_DATA.en.School,
+            name: (data.en && data.en.name) || data.nameEn || DEFAULT_DATA.en.name,
+            title: (data.en && data.en.title) || data.title || DEFAULT_DATA.en.title
+        }
+    };
+}
+
+function renderCard() {
+    const langData = rawData[currentLang] || DEFAULT_DATA[currentLang];
+    const ui = UI_STRINGS[currentLang] || UI_STRINGS.ar;
+
+    // Document direction & language
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.title = langData.pageTitle;
+
+    elements = {
+        School: langData.School,
+        name: langData.name,
+        title: langData.title,
+        email: rawData.email,
+        website: rawData.website,
+        whatsapp: rawData.whatsapp,
+        qrCode: rawData.qrCode,
+        statusBadge: langData.statusBadge,
+        whatsappLabel: langData.whatsappLabel,
+        emailLabel: langData.emailLabel,
+        websiteLabel: langData.websiteLabel,
+        vcardBtnText: langData.vcardBtnText,
+        footer: langData.footer
     };
 
-    // Update Header & Labels
+    // Update Profile & Labels
     updateTextContent('company', elements.School);
     updateTextContent('name', elements.name);
     updateTextContent('title', elements.title);
@@ -78,6 +199,30 @@ function applyCardData(data) {
     updateTextContent('label-email', elements.emailLabel);
     updateTextContent('label-website', elements.websiteLabel);
     updateTextContent('vcard-btn-text', elements.vcardBtnText);
+
+    // Update Static UI Strings & Tooltips
+    updateTextContent('lang-btn-text', ui.langBtnText);
+    setAttr('lang-btn', 'title', ui.langBtnTitle);
+    setAttr('qr-btn', 'title', ui.qrBtnTitle);
+    setAttr('share-btn', 'title', ui.shareBtnTitle);
+    setAttr('theme-btn', 'title', ui.themeBtnTitle);
+    setAttr('logo', 'aria-label', ui.logoAriaLabel);
+
+    updateTextContent('quick-whatsapp-text', ui.quickWhatsapp);
+    setAttr('quick-whatsapp', 'title', ui.quickWhatsappTitle);
+    updateTextContent('quick-email-text', ui.quickEmail);
+    setAttr('quick-email', 'title', ui.quickEmailTitle);
+    updateTextContent('quick-website-text', ui.quickWebsite);
+    setAttr('quick-website', 'title', ui.quickWebsiteTitle);
+
+    setAttr('copy-email-btn', 'title', ui.copyEmailTitle);
+    setAttr('copy-website-btn', 'title', ui.copyWebsiteTitle);
+    setAttr('copy-whatsapp-btn', 'title', ui.copyWhatsappTitle);
+
+    updateTextContent('qr-modal-title', ui.qrModalTitle);
+    updateTextContent('qr-modal-desc', ui.qrModalDesc);
+    updateTextContent('qr-modal-close-btn', ui.qrModalClose);
+    setAttr('qr-image', 'alt', ui.qrImageAlt);
 
     // Clean WhatsApp Number
     const cleanWhatsapp = (elements.whatsapp || '').replace(/[^\d]/g, '');
@@ -133,10 +278,22 @@ function applyCardData(data) {
     }
 }
 
-// Helper function to update text safely
+// Language Toggle
+window.toggleLanguage = function () {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    localStorage.setItem('shaha_lang', currentLang);
+    renderCard();
+};
+
+// Helper functions
 function updateTextContent(id, text) {
     const el = document.getElementById(id);
     if (el) el.textContent = text;
+}
+
+function setAttr(id, attr, value) {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute(attr, value);
 }
 
 // 3D Parallax Tilt Effect
@@ -154,7 +311,7 @@ function init3DTilt() {
         const mouseX = e.clientX - cardCenterX;
         const mouseY = e.clientY - cardCenterY;
 
-        const rotateX = (-mouseY / (rect.height / 2)) * 2; // Smooth 2deg tilt
+        const rotateX = (-mouseY / (rect.height / 2)) * 2;
         const rotateY = (mouseX / (rect.width / 2)) * 2;
 
         card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
@@ -165,9 +322,10 @@ function init3DTilt() {
     });
 }
 
-// Save vCard Functionality for Shaha El-Dligan
+// Save vCard Functionality
 window.downloadVCard = function () {
-    const fullName = elements.name || 'شاهه الدليجان';
+    const ui = UI_STRINGS[currentLang] || UI_STRINGS.ar;
+    const fullName = elements.name || rawData.en.name;
     const nameParts = fullName.trim().split(/\s+/);
     const firstName = nameParts[0] || '';
     const lastName = nameParts.slice(1).join(' ');
@@ -177,8 +335,8 @@ window.downloadVCard = function () {
         'VERSION:3.0',
         `N;CHARSET=UTF-8:${lastName};${firstName};;;`,
         `FN;CHARSET=UTF-8:${fullName}`,
-        `ORG;CHARSET=UTF-8:${elements.School || 'Middle School In Khobar'}`,
-        `TITLE;CHARSET=UTF-8:${elements.title || 'Teacher'}`,
+        `ORG;CHARSET=UTF-8:${elements.School}`,
+        `TITLE;CHARSET=UTF-8:${elements.title}`,
         elements.email ? `EMAIL;TYPE=PREF,INTERNET:${elements.email}` : '',
         elements.whatsapp ? `TEL;TYPE=CELL,VOICE:${elements.whatsapp}` : '',
         elements.website ? `URL:${elements.website}` : '',
@@ -189,14 +347,14 @@ window.downloadVCard = function () {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    const safeFileName = (elements.nameEn || elements.name || 'Shaha-El-Dligan').replace(/\s+/g, '-');
+    const safeFileName = (rawData.en.name || 'Shaha-El-Dligan').replace(/\s+/g, '-');
     link.download = `${safeFileName}.vcf`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
-    showToast(`تم تحميل كارت ${fullName} (vCard) بنجاح!`, 'fa-address-card');
+    showToast(ui.vcardSuccess(fullName), 'fa-address-card');
 };
 
 // Theme Toggle
@@ -220,21 +378,19 @@ window.toggleDarkMode = function () {
 
 // Copy Text Helper with Toast Feedback
 window.copyText = function (type) {
+    const ui = UI_STRINGS[currentLang] || UI_STRINGS.ar;
     let textToCopy = '';
-    let label = '';
+    const label = ui.copyLabels[type] || '';
 
     switch (type) {
         case 'whatsapp-val':
             textToCopy = elements.whatsapp || '';
-            label = 'رقم الواتساب';
             break;
         case 'email-val':
             textToCopy = elements.email || '';
-            label = 'البريد الإلكتروني';
             break;
         case 'website-val':
             textToCopy = elements.website || '';
-            label = 'رابط الموقع';
             break;
         default:
             textToCopy = '';
@@ -244,16 +400,17 @@ window.copyText = function (type) {
 
     navigator.clipboard.writeText(textToCopy)
         .then(() => {
-            showToast(`تم نسخ ${label} بنجاح!`, 'fa-check');
+            showToast(ui.copySuccess(label), 'fa-check');
         })
         .catch(err => {
-            console.error('فشل النسخ: ', err);
-            showToast('تعذر النسخ تلقائياً', 'fa-times');
+            console.error('Copy failed: ', err);
+            showToast(ui.copyError, 'fa-times');
         });
 };
 
 // Share Card
 window.shareCard = function () {
+    const ui = UI_STRINGS[currentLang] || UI_STRINGS.ar;
     if (navigator.share) {
         navigator.share({
             title: `${elements.name} | ${elements.School}`,
@@ -262,7 +419,7 @@ window.shareCard = function () {
         }).catch(() => console.log('Share canceled'));
     } else {
         navigator.clipboard.writeText(window.location.href).then(() => {
-            showToast('تم نسخ رابط الكارت للحافظة!', 'fa-link');
+            showToast(ui.shareCopied, 'fa-link');
         });
     }
 };
