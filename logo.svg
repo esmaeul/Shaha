@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#64ffda"/>
+      <stop offset="100%" stop-color="#4361ee"/>
+    </linearGradient>
+    <radialGradient id="bgGrad" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#112240"/>
+      <stop offset="100%" stop-color="#060a17"/>
+    </radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="62" fill="url(#ringGrad)"/>
+  <circle cx="64" cy="64" r="56" fill="url(#bgGrad)"/>
+  <text x="64" y="79" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="2" fill="url(#ringGrad)">SH</text>
+</svg>
