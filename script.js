@@ -1,17 +1,17 @@
 // Shaha El-Dligan - 2026 Bilingual (AR/EN) Interactive Digital Card Script
 
 const DEFAULT_DATA = {
-    email: 'info@d.sa',
-    email2: 'email2@example.com',
-    whatsapp: '+966000000000',
-    instagram: '@username',
+    email: 't881826@estg.moe.gov.sa',
+    email2: 'Shahaa2013@gmail.com',
+    whatsapp: '+966507166103',
+    instagram: '@shaha8805',
     telegram: 'https://t.me/+966507166103',
     qrCode: 'qr-code.png',
     ar: {
         pageTitle: 'شاهه الدليجان | البطاقة الرقمية',
-        School: 'مدرسة متوسطة بالخبر',
         name: 'شاهه الدليجان',
         title: 'معلمة',
+        School: 'المتوسطه الأولى تعليم كبيرات بالخبر',
         statusBadge: 'بطاقة موثقة',
         whatsappLabel: 'الواتساب',
         emailLabel: 'البريد الإلكتروني الرئيسي',
@@ -23,9 +23,9 @@ const DEFAULT_DATA = {
     },
     en: {
         pageTitle: 'Shaha El-Dligan | Digital Card',
-        School: 'Middle School In Khobar',
         name: 'Shaha El-Dligan',
         title: 'Teacher',
+        School: 'The First Intermediate School for Adult Education in Al Khobar',
         statusBadge: 'Verified Card',
         whatsappLabel: 'WhatsApp',
         emailLabel: 'Primary Email',
@@ -44,13 +44,13 @@ const UI_STRINGS = {
         qrBtnTitle: 'رمز QR',
         shareBtnTitle: 'مشاركة الكارت',
         themeBtnTitle: 'تغيير المظهر',
-        logoAriaLabel: 'شعار وزارة التعليم',
-        quickWhatsapp: 'واتساب',
-        quickWhatsappTitle: 'تواصل عبر الواتساب',
+        logoAlt: 'شعار شاهه الدليجان',
         quickEmail: 'البريد 1',
         quickEmailTitle: 'إرسال بريد رئيسي',
         quickEmail2: 'البريد 2',
         quickEmail2Title: 'إرسال بريد ثاني',
+        quickWhatsapp: 'واتساب',
+        quickWhatsappTitle: 'تواصل عبر الواتساب',
         quickInstagram: 'انستقرام',
         quickInstagramTitle: 'زيارة انستقرام',
         quickTelegram: 'تليجرام',
@@ -65,9 +65,9 @@ const UI_STRINGS = {
         qrModalClose: 'إغلاق',
         qrImageAlt: 'رمز QR للتواصل',
         copyLabels: {
-            'whatsapp-val': 'رقم الواتساب',
             'email-val': 'البريد الإلكتروني',
             'email2-val': 'البريد الإلكتروني الثاني',
+            'whatsapp-val': 'رقم الواتساب',
             'instagram-val': 'حساب انستقرام',
             'telegram-val': 'حساب تليجرام'
         },
@@ -82,13 +82,13 @@ const UI_STRINGS = {
         qrBtnTitle: 'QR Code',
         shareBtnTitle: 'Share Card',
         themeBtnTitle: 'Toggle Theme',
-        logoAriaLabel: 'Ministry of Education Logo',
-        quickWhatsapp: 'WhatsApp',
-        quickWhatsappTitle: 'Chat on WhatsApp',
+        logoAlt: 'Shaha El-Dligan Logo',
         quickEmail: 'Email 1',
         quickEmailTitle: 'Send Primary Email',
         quickEmail2: 'Email 2',
         quickEmail2Title: 'Send Secondary Email',
+        quickWhatsapp: 'WhatsApp',
+        quickWhatsappTitle: 'Chat on WhatsApp',
         quickInstagram: 'Instagram',
         quickInstagramTitle: 'Visit Instagram',
         quickTelegram: 'Telegram',
@@ -103,9 +103,9 @@ const UI_STRINGS = {
         qrModalClose: 'Close',
         qrImageAlt: 'Contact QR Code',
         copyLabels: {
-            'whatsapp-val': 'WhatsApp number',
             'email-val': 'Email address',
             'email2-val': 'Secondary email address',
+            'whatsapp-val': 'WhatsApp number',
             'instagram-val': 'Instagram account',
             'telegram-val': 'Telegram account'
         },
@@ -174,16 +174,16 @@ function normalizeData(data) {
         ar: {
             ...DEFAULT_DATA.ar,
             ...(data.ar || {}),
-            School: (data.ar && data.ar.School) || data.School || DEFAULT_DATA.ar.School,
             name: (data.ar && data.ar.name) || data.name || DEFAULT_DATA.ar.name,
-            title: (data.ar && data.ar.title) || data.title || DEFAULT_DATA.ar.title
+            title: (data.ar && data.ar.title) || data.title || DEFAULT_DATA.ar.title,
+            School: (data.ar && data.ar.School) || data.School || DEFAULT_DATA.ar.School
         },
         en: {
             ...DEFAULT_DATA.en,
             ...(data.en || {}),
-            School: (data.en && data.en.School) || data.School || DEFAULT_DATA.en.School,
             name: (data.en && data.en.name) || data.nameEn || DEFAULT_DATA.en.name,
-            title: (data.en && data.en.title) || data.title || DEFAULT_DATA.en.title
+            title: (data.en && data.en.title) || data.title || DEFAULT_DATA.en.title,
+            School: (data.en && data.en.School) || data.School || DEFAULT_DATA.en.School
         }
     };
 }
@@ -246,9 +246,9 @@ function renderCard() {
     const telegramInfo = buildSocialContact(rawData.telegram, 'https://t.me');
 
     elements = {
-        School: langData.School,
         name: langData.name,
         title: langData.title,
+        School: langData.School,
         email: (rawData.email || '').trim(),
         email2: (rawData.email2 || '').trim(),
         whatsapp: (rawData.whatsapp || '').trim(),
@@ -258,24 +258,24 @@ function renderCard() {
         telegramHref: telegramInfo.href,
         qrCode: rawData.qrCode,
         statusBadge: langData.statusBadge,
-        whatsappLabel: langData.whatsappLabel,
         emailLabel: langData.emailLabel,
         email2Label: langData.email2Label,
+        whatsappLabel: langData.whatsappLabel,
         instagramLabel: langData.instagramLabel,
         telegramLabel: langData.telegramLabel,
         vcardBtnText: langData.vcardBtnText,
         footer: langData.footer
     };
 
-    // Update Profile & Labels
-    updateTextContent('company', elements.School);
+    // Update Profile (name -> title -> School) & Labels
     updateTextContent('name', elements.name);
     updateTextContent('title', elements.title);
+    updateTextContent('company', elements.School);
     updateTextContent('footer-text', elements.footer);
     updateTextContent('status-text', elements.statusBadge);
-    updateTextContent('label-whatsapp', elements.whatsappLabel);
     updateTextContent('label-email', elements.emailLabel);
     updateTextContent('label-email2', elements.email2Label);
+    updateTextContent('label-whatsapp', elements.whatsappLabel);
     updateTextContent('label-instagram', elements.instagramLabel);
     updateTextContent('label-telegram', elements.telegramLabel);
     updateTextContent('vcard-btn-text', elements.vcardBtnText);
@@ -286,14 +286,14 @@ function renderCard() {
     setAttr('qr-btn', 'title', ui.qrBtnTitle);
     setAttr('share-btn', 'title', ui.shareBtnTitle);
     setAttr('theme-btn', 'title', ui.themeBtnTitle);
-    setAttr('logo', 'alt', ui.logoAriaLabel);
+    setAttr('logo', 'alt', ui.logoAlt);
 
-    updateTextContent('quick-whatsapp-text', ui.quickWhatsapp);
-    setAttr('quick-whatsapp', 'title', ui.quickWhatsappTitle);
     updateTextContent('quick-email-text', ui.quickEmail);
     setAttr('quick-email', 'title', ui.quickEmailTitle);
     updateTextContent('quick-email2-text', ui.quickEmail2);
     setAttr('quick-email2', 'title', ui.quickEmail2Title);
+    updateTextContent('quick-whatsapp-text', ui.quickWhatsapp);
+    setAttr('quick-whatsapp', 'title', ui.quickWhatsappTitle);
     updateTextContent('quick-instagram-text', ui.quickInstagram);
     setAttr('quick-instagram', 'title', ui.quickInstagramTitle);
     updateTextContent('quick-telegram-text', ui.quickTelegram);
@@ -310,12 +310,12 @@ function renderCard() {
     updateTextContent('qr-modal-close-btn', ui.qrModalClose);
     setAttr('qr-image', 'alt', ui.qrImageAlt);
 
-    // Format & bind contact channels
+    // Format & bind contact channels (email -> email2 -> whatsapp -> instagram -> telegram)
     const cleanWhatsapp = elements.whatsapp.replace(/[^\d]/g, '');
 
-    updateChannel('quick-whatsapp', 'whatsapp-card', 'whatsapp', `https://wa.me/${cleanWhatsapp}`, elements.whatsapp);
     updateChannel('quick-email', 'email-card', 'email', `mailto:${elements.email}`, elements.email);
     updateChannel('quick-email2', 'email2-card', 'email2', `mailto:${elements.email2}`, elements.email2);
+    updateChannel('quick-whatsapp', 'whatsapp-card', 'whatsapp', `https://wa.me/${cleanWhatsapp}`, elements.whatsapp);
     updateChannel('quick-instagram', 'instagram-card', 'instagram', elements.instagramHref, elements.instagram);
     updateChannel('quick-telegram', 'telegram-card', 'telegram', elements.telegramHref, elements.telegram);
 }
@@ -377,8 +377,8 @@ window.downloadVCard = function () {
         'VERSION:3.0',
         `N;CHARSET=UTF-8:${lastName};${firstName};;;`,
         `FN;CHARSET=UTF-8:${fullName}`,
-        `ORG;CHARSET=UTF-8:${elements.School}`,
         `TITLE;CHARSET=UTF-8:${elements.title}`,
+        `ORG;CHARSET=UTF-8:${elements.School}`,
         elements.email ? `EMAIL;TYPE=PREF,INTERNET:${elements.email}` : '',
         elements.email2 ? `EMAIL;TYPE=INTERNET:${elements.email2}` : '',
         elements.whatsapp ? `TEL;TYPE=CELL,VOICE:${elements.whatsapp}` : '',
@@ -424,9 +424,9 @@ window.toggleDarkMode = function () {
 window.copyText = function (type) {
     const ui = UI_STRINGS[currentLang] || UI_STRINGS.ar;
     const copyMap = {
-        'whatsapp-val': elements.whatsapp,
         'email-val': elements.email,
         'email2-val': elements.email2,
+        'whatsapp-val': elements.whatsapp,
         'instagram-val': elements.instagram,
         'telegram-val': elements.telegram
     };
