@@ -44,7 +44,7 @@ const UI_STRINGS = {
         qrBtnTitle: 'رمز QR',
         shareBtnTitle: 'مشاركة الكارت',
         themeBtnTitle: 'تغيير المظهر',
-        logoAriaLabel: 'شعار شاهه الدليجان SH',
+        logoAriaLabel: 'شعار وزارة التعليم',
         quickWhatsapp: 'واتساب',
         quickWhatsappTitle: 'تواصل عبر الواتساب',
         quickEmail: 'البريد 1',
@@ -82,7 +82,7 @@ const UI_STRINGS = {
         qrBtnTitle: 'QR Code',
         shareBtnTitle: 'Share Card',
         themeBtnTitle: 'Toggle Theme',
-        logoAriaLabel: 'Shaha El-Dligan SH Logo',
+        logoAriaLabel: 'Ministry of Education Logo',
         quickWhatsapp: 'WhatsApp',
         quickWhatsappTitle: 'Chat on WhatsApp',
         quickEmail: 'Email 1',
@@ -286,7 +286,7 @@ function renderCard() {
     setAttr('qr-btn', 'title', ui.qrBtnTitle);
     setAttr('share-btn', 'title', ui.shareBtnTitle);
     setAttr('theme-btn', 'title', ui.themeBtnTitle);
-    setAttr('logo', 'aria-label', ui.logoAriaLabel);
+    setAttr('logo', 'alt', ui.logoAriaLabel);
 
     updateTextContent('quick-whatsapp-text', ui.quickWhatsapp);
     setAttr('quick-whatsapp', 'title', ui.quickWhatsappTitle);
