@@ -7,9 +7,9 @@
     "qrCode": "qr-code.png",
     "ar": {
         "pageTitle": "شاهه الدليجان | البطاقة الرقمية",
-        "School": "المتوسطه الأولى تعليم كبيرات بالخبر",
         "name": "شاهه الدليجان",
         "title": "معلمة",
+        "School": "المتوسطه الأولى تعليم كبيرات بالخبر",
         "statusBadge": "بطاقة موثقة",
         "whatsappLabel": "الواتساب",
         "emailLabel": "البريد الإلكتروني الرئيسي",
@@ -21,9 +21,9 @@
     },
     "en": {
         "pageTitle": "Shaha El-Dligan | Digital Card",
-        "School": "The First Intermediate School for Adult Education in Al Khobar",
         "name": "Shaha El-Dligan",
         "title": "Teacher",
+        "School": "The First Intermediate School for Adult Education in Al Khobar",
         "statusBadge": "Verified Card",
         "whatsappLabel": "WhatsApp",
         "emailLabel": "Primary Email",
