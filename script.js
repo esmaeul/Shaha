@@ -2,8 +2,10 @@
 
 const DEFAULT_DATA = {
     email: 'info@d.sa',
-    website: '',
+    email2: 'email2@example.com',
     whatsapp: '+966000000000',
+    instagram: '@username',
+    telegram: 'https://t.me/+966507166103',
     qrCode: 'qr-code.png',
     ar: {
         pageTitle: 'شاهه الدليجان | البطاقة الرقمية',
@@ -13,7 +15,9 @@ const DEFAULT_DATA = {
         statusBadge: 'بطاقة موثقة',
         whatsappLabel: 'الواتساب',
         emailLabel: 'البريد الإلكتروني الرئيسي',
-        websiteLabel: 'الموقع الإلكتروني',
+        email2Label: 'البريد الإلكتروني الثاني',
+        instagramLabel: 'انستقرام',
+        telegramLabel: 'تليجرام',
         vcardBtnText: 'تحميل vCard',
         footer: 'شاهه الدليجان © 2026 | البطاقة الرقمية'
     },
@@ -25,7 +29,9 @@ const DEFAULT_DATA = {
         statusBadge: 'Verified Card',
         whatsappLabel: 'WhatsApp',
         emailLabel: 'Primary Email',
-        websiteLabel: 'Website',
+        email2Label: 'Secondary Email',
+        instagramLabel: 'Instagram',
+        telegramLabel: 'Telegram',
         vcardBtnText: 'Save vCard',
         footer: 'Shaha El-Dligan © 2026 | Digital Card'
     }
@@ -41,13 +47,19 @@ const UI_STRINGS = {
         logoAriaLabel: 'شعار شاهه الدليجان SH',
         quickWhatsapp: 'واتساب',
         quickWhatsappTitle: 'تواصل عبر الواتساب',
-        quickEmail: 'البريد',
-        quickEmailTitle: 'إرسال بريد',
-        quickWebsite: 'الموقع',
-        quickWebsiteTitle: 'زيارة الموقع',
+        quickEmail: 'البريد 1',
+        quickEmailTitle: 'إرسال بريد رئيسي',
+        quickEmail2: 'البريد 2',
+        quickEmail2Title: 'إرسال بريد ثاني',
+        quickInstagram: 'انستقرام',
+        quickInstagramTitle: 'زيارة انستقرام',
+        quickTelegram: 'تليجرام',
+        quickTelegramTitle: 'تواصل عبر تليجرام',
         copyEmailTitle: 'نسخ البريد',
-        copyWebsiteTitle: 'نسخ الرابط',
+        copyEmail2Title: 'نسخ البريد الثاني',
         copyWhatsappTitle: 'نسخ الرقم',
+        copyInstagramTitle: 'نسخ حساب انستقرام',
+        copyTelegramTitle: 'نسخ حساب تليجرام',
         qrModalTitle: 'امسح الكود للتواصل',
         qrModalDesc: 'امسح الكاميرا للحصول على بيانات الاتصال فوراً',
         qrModalClose: 'إغلاق',
@@ -55,7 +67,9 @@ const UI_STRINGS = {
         copyLabels: {
             'whatsapp-val': 'رقم الواتساب',
             'email-val': 'البريد الإلكتروني',
-            'website-val': 'رابط الموقع'
+            'email2-val': 'البريد الإلكتروني الثاني',
+            'instagram-val': 'حساب انستقرام',
+            'telegram-val': 'حساب تليجرام'
         },
         copySuccess: (label) => `تم نسخ ${label} بنجاح!`,
         copyError: 'تعذر النسخ تلقائياً',
@@ -71,13 +85,19 @@ const UI_STRINGS = {
         logoAriaLabel: 'Shaha El-Dligan SH Logo',
         quickWhatsapp: 'WhatsApp',
         quickWhatsappTitle: 'Chat on WhatsApp',
-        quickEmail: 'Email',
-        quickEmailTitle: 'Send Email',
-        quickWebsite: 'Website',
-        quickWebsiteTitle: 'Visit Website',
+        quickEmail: 'Email 1',
+        quickEmailTitle: 'Send Primary Email',
+        quickEmail2: 'Email 2',
+        quickEmail2Title: 'Send Secondary Email',
+        quickInstagram: 'Instagram',
+        quickInstagramTitle: 'Visit Instagram',
+        quickTelegram: 'Telegram',
+        quickTelegramTitle: 'Chat on Telegram',
         copyEmailTitle: 'Copy Email',
-        copyWebsiteTitle: 'Copy URL',
+        copyEmail2Title: 'Copy Secondary Email',
         copyWhatsappTitle: 'Copy Number',
+        copyInstagramTitle: 'Copy Instagram Handle',
+        copyTelegramTitle: 'Copy Telegram Handle',
         qrModalTitle: 'Scan to Connect',
         qrModalDesc: 'Scan with your camera to get contact details instantly',
         qrModalClose: 'Close',
@@ -85,7 +105,9 @@ const UI_STRINGS = {
         copyLabels: {
             'whatsapp-val': 'WhatsApp number',
             'email-val': 'Email address',
-            'website-val': 'Website URL'
+            'email2-val': 'Secondary email address',
+            'instagram-val': 'Instagram account',
+            'telegram-val': 'Telegram account'
         },
         copySuccess: (label) => `${label} copied successfully!`,
         copyError: 'Failed to copy automatically',
@@ -144,8 +166,10 @@ document.addEventListener('DOMContentLoaded', () => {
 function normalizeData(data) {
     return {
         email: data.email !== undefined ? data.email : DEFAULT_DATA.email,
-        website: data.website !== undefined ? data.website : DEFAULT_DATA.website,
+        email2: data.email2 !== undefined ? data.email2 : DEFAULT_DATA.email2,
         whatsapp: data.whatsapp !== undefined ? data.whatsapp : DEFAULT_DATA.whatsapp,
+        instagram: data.instagram !== undefined ? data.instagram : DEFAULT_DATA.instagram,
+        telegram: data.telegram !== undefined ? data.telegram : DEFAULT_DATA.telegram,
         qrCode: data.qrCode !== undefined ? data.qrCode : DEFAULT_DATA.qrCode,
         ar: {
             ...DEFAULT_DATA.ar,
@@ -164,6 +188,51 @@ function normalizeData(data) {
     };
 }
 
+function buildSocialContact(rawValue, baseUrl) {
+    const trimmed = (rawValue || '').trim();
+    if (!trimmed) return { active: false, href: '', display: '' };
+
+    if (/^https?:\/\//i.test(trimmed)) {
+        let display = trimmed;
+        try {
+            const parsed = new URL(trimmed);
+            const handle = parsed.pathname.replace(/^\/+|\/+$/g, '');
+            if (handle && !handle.includes('/')) {
+                display = handle.startsWith('+') ? handle : `@${handle}`;
+            }
+        } catch {
+            // Keep raw URL as display if URL parsing fails
+        }
+        return { active: true, href: trimmed, display };
+    }
+
+    const handle = trimmed.replace(/^@+/, '');
+    return {
+        active: Boolean(handle),
+        href: `${baseUrl}/${handle}`,
+        display: `@${handle}`
+    };
+}
+
+function updateChannel(quickId, cardId, valueId, href, displayText) {
+    const isActive = Boolean(displayText && displayText.trim());
+    const quickEl = document.getElementById(quickId);
+    const cardEl = document.getElementById(cardId);
+    const valueEl = document.getElementById(valueId);
+
+    if (quickEl) {
+        quickEl.style.display = isActive ? '' : 'none';
+        if (isActive) quickEl.href = href;
+    }
+    if (cardEl) {
+        cardEl.style.display = isActive ? '' : 'none';
+    }
+    if (valueEl && isActive) {
+        valueEl.href = href;
+        valueEl.textContent = displayText;
+    }
+}
+
 function renderCard() {
     const langData = rawData[currentLang] || DEFAULT_DATA[currentLang];
     const ui = UI_STRINGS[currentLang] || UI_STRINGS.ar;
@@ -173,18 +242,27 @@ function renderCard() {
     document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
     document.title = langData.pageTitle;
 
+    const instagramInfo = buildSocialContact(rawData.instagram, 'https://instagram.com');
+    const telegramInfo = buildSocialContact(rawData.telegram, 'https://t.me');
+
     elements = {
         School: langData.School,
         name: langData.name,
         title: langData.title,
-        email: rawData.email,
-        website: rawData.website,
-        whatsapp: rawData.whatsapp,
+        email: (rawData.email || '').trim(),
+        email2: (rawData.email2 || '').trim(),
+        whatsapp: (rawData.whatsapp || '').trim(),
+        instagram: instagramInfo.display,
+        instagramHref: instagramInfo.href,
+        telegram: telegramInfo.display,
+        telegramHref: telegramInfo.href,
         qrCode: rawData.qrCode,
         statusBadge: langData.statusBadge,
         whatsappLabel: langData.whatsappLabel,
         emailLabel: langData.emailLabel,
-        websiteLabel: langData.websiteLabel,
+        email2Label: langData.email2Label,
+        instagramLabel: langData.instagramLabel,
+        telegramLabel: langData.telegramLabel,
         vcardBtnText: langData.vcardBtnText,
         footer: langData.footer
     };
@@ -197,7 +275,9 @@ function renderCard() {
     updateTextContent('status-text', elements.statusBadge);
     updateTextContent('label-whatsapp', elements.whatsappLabel);
     updateTextContent('label-email', elements.emailLabel);
-    updateTextContent('label-website', elements.websiteLabel);
+    updateTextContent('label-email2', elements.email2Label);
+    updateTextContent('label-instagram', elements.instagramLabel);
+    updateTextContent('label-telegram', elements.telegramLabel);
     updateTextContent('vcard-btn-text', elements.vcardBtnText);
 
     // Update Static UI Strings & Tooltips
@@ -212,70 +292,32 @@ function renderCard() {
     setAttr('quick-whatsapp', 'title', ui.quickWhatsappTitle);
     updateTextContent('quick-email-text', ui.quickEmail);
     setAttr('quick-email', 'title', ui.quickEmailTitle);
-    updateTextContent('quick-website-text', ui.quickWebsite);
-    setAttr('quick-website', 'title', ui.quickWebsiteTitle);
+    updateTextContent('quick-email2-text', ui.quickEmail2);
+    setAttr('quick-email2', 'title', ui.quickEmail2Title);
+    updateTextContent('quick-instagram-text', ui.quickInstagram);
+    setAttr('quick-instagram', 'title', ui.quickInstagramTitle);
+    updateTextContent('quick-telegram-text', ui.quickTelegram);
+    setAttr('quick-telegram', 'title', ui.quickTelegramTitle);
 
     setAttr('copy-email-btn', 'title', ui.copyEmailTitle);
-    setAttr('copy-website-btn', 'title', ui.copyWebsiteTitle);
+    setAttr('copy-email2-btn', 'title', ui.copyEmail2Title);
     setAttr('copy-whatsapp-btn', 'title', ui.copyWhatsappTitle);
+    setAttr('copy-instagram-btn', 'title', ui.copyInstagramTitle);
+    setAttr('copy-telegram-btn', 'title', ui.copyTelegramTitle);
 
     updateTextContent('qr-modal-title', ui.qrModalTitle);
     updateTextContent('qr-modal-desc', ui.qrModalDesc);
     updateTextContent('qr-modal-close-btn', ui.qrModalClose);
     setAttr('qr-image', 'alt', ui.qrImageAlt);
 
-    // Clean WhatsApp Number
-    const cleanWhatsapp = (elements.whatsapp || '').replace(/[^\d]/g, '');
+    // Format & bind contact channels
+    const cleanWhatsapp = elements.whatsapp.replace(/[^\d]/g, '');
 
-    // Format Website URL to prevent 404 relative path error
-    const rawWeb = (elements.website || '').trim();
-    const webHref = rawWeb ? (/^https?:\/\//i.test(rawWeb) ? rawWeb : `https://${rawWeb}`) : '';
-
-    // Quick Action Buttons & Detail Cards visibility
-    const quickWhatsappEl = document.getElementById('quick-whatsapp');
-    const whatsappCardEl = document.getElementById('whatsapp-card');
-    const whatsappEl = document.getElementById('whatsapp');
-    const hasWhatsapp = Boolean(elements.whatsapp && elements.whatsapp.trim());
-
-    if (quickWhatsappEl) {
-        quickWhatsappEl.style.display = hasWhatsapp ? '' : 'none';
-        if (hasWhatsapp) quickWhatsappEl.href = `https://wa.me/${cleanWhatsapp}`;
-    }
-    if (whatsappCardEl) whatsappCardEl.style.display = hasWhatsapp ? '' : 'none';
-    if (whatsappEl && hasWhatsapp) {
-        whatsappEl.href = `https://wa.me/${cleanWhatsapp}`;
-        whatsappEl.textContent = elements.whatsapp;
-    }
-
-    const quickEmailEl = document.getElementById('quick-email');
-    const emailCardEl = document.getElementById('email-card');
-    const emailEl = document.getElementById('email');
-    const hasEmail = Boolean(elements.email && elements.email.trim());
-
-    if (quickEmailEl) {
-        quickEmailEl.style.display = hasEmail ? '' : 'none';
-        if (hasEmail) quickEmailEl.href = `mailto:${elements.email}`;
-    }
-    if (emailCardEl) emailCardEl.style.display = hasEmail ? '' : 'none';
-    if (emailEl && hasEmail) {
-        emailEl.href = `mailto:${elements.email}`;
-        emailEl.textContent = elements.email;
-    }
-
-    const quickWebsiteEl = document.getElementById('quick-website');
-    const websiteCardEl = document.getElementById('website-card');
-    const websiteEl = document.getElementById('website');
-    const hasWebsite = Boolean(rawWeb);
-
-    if (quickWebsiteEl) {
-        quickWebsiteEl.style.display = hasWebsite ? '' : 'none';
-        if (hasWebsite) quickWebsiteEl.href = webHref;
-    }
-    if (websiteCardEl) websiteCardEl.style.display = hasWebsite ? '' : 'none';
-    if (websiteEl && hasWebsite) {
-        websiteEl.href = webHref;
-        websiteEl.textContent = rawWeb;
-    }
+    updateChannel('quick-whatsapp', 'whatsapp-card', 'whatsapp', `https://wa.me/${cleanWhatsapp}`, elements.whatsapp);
+    updateChannel('quick-email', 'email-card', 'email', `mailto:${elements.email}`, elements.email);
+    updateChannel('quick-email2', 'email2-card', 'email2', `mailto:${elements.email2}`, elements.email2);
+    updateChannel('quick-instagram', 'instagram-card', 'instagram', elements.instagramHref, elements.instagram);
+    updateChannel('quick-telegram', 'telegram-card', 'telegram', elements.telegramHref, elements.telegram);
 }
 
 // Language Toggle
@@ -338,8 +380,10 @@ window.downloadVCard = function () {
         `ORG;CHARSET=UTF-8:${elements.School}`,
         `TITLE;CHARSET=UTF-8:${elements.title}`,
         elements.email ? `EMAIL;TYPE=PREF,INTERNET:${elements.email}` : '',
+        elements.email2 ? `EMAIL;TYPE=INTERNET:${elements.email2}` : '',
         elements.whatsapp ? `TEL;TYPE=CELL,VOICE:${elements.whatsapp}` : '',
-        elements.website ? `URL:${elements.website}` : '',
+        elements.instagramHref ? `X-SOCIALPROFILE;TYPE=instagram:${elements.instagramHref}` : '',
+        elements.telegramHref ? `X-SOCIALPROFILE;TYPE=telegram:${elements.telegramHref}` : '',
         'END:VCARD'
     ].filter(line => line).join('\r\n');
 
@@ -379,22 +423,16 @@ window.toggleDarkMode = function () {
 // Copy Text Helper with Toast Feedback
 window.copyText = function (type) {
     const ui = UI_STRINGS[currentLang] || UI_STRINGS.ar;
-    let textToCopy = '';
-    const label = ui.copyLabels[type] || '';
+    const copyMap = {
+        'whatsapp-val': elements.whatsapp,
+        'email-val': elements.email,
+        'email2-val': elements.email2,
+        'instagram-val': elements.instagram,
+        'telegram-val': elements.telegram
+    };
 
-    switch (type) {
-        case 'whatsapp-val':
-            textToCopy = elements.whatsapp || '';
-            break;
-        case 'email-val':
-            textToCopy = elements.email || '';
-            break;
-        case 'website-val':
-            textToCopy = elements.website || '';
-            break;
-        default:
-            textToCopy = '';
-    }
+    const textToCopy = copyMap[type] || '';
+    const label = ui.copyLabels[type] || '';
 
     if (!textToCopy) return;
 

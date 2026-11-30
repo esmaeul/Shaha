@@ -67,17 +67,25 @@
 
             <!-- Quick Action Grid -->
             <div class="quick-actions-bar">
-                <a id="quick-whatsapp" href="https://wa.me/966000000000" target="_blank" class="quick-action-item whatsapp" title="تواصل عبر الواتساب">
+                <a id="quick-whatsapp" href="https://wa.me/966000000000" target="_blank" rel="noopener noreferrer" class="quick-action-item whatsapp" title="تواصل عبر الواتساب">
                     <i class="fab fa-whatsapp"></i>
                     <span id="quick-whatsapp-text">واتساب</span>
                 </a>
-                <a id="quick-email" href="mailto:info@d.sa" class="quick-action-item email" title="إرسال بريد">
+                <a id="quick-email" href="mailto:info@d.sa" class="quick-action-item email" title="إرسال بريد رئيسي">
                     <i class="fas fa-paper-plane"></i>
-                    <span id="quick-email-text">البريد</span>
+                    <span id="quick-email-text">البريد 1</span>
                 </a>
-                <a id="quick-website" href="#" target="_blank" class="quick-action-item website" title="زيارة الموقع">
-                    <i class="fas fa-globe"></i>
-                    <span id="quick-website-text">الموقع</span>
+                <a id="quick-email2" href="mailto:email2@example.com" class="quick-action-item email2" title="إرسال بريد ثاني">
+                    <i class="fas fa-envelope"></i>
+                    <span id="quick-email2-text">البريد 2</span>
+                </a>
+                <a id="quick-instagram" href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" class="quick-action-item instagram" title="زيارة انستقرام">
+                    <i class="fab fa-instagram"></i>
+                    <span id="quick-instagram-text">انستقرام</span>
+                </a>
+                <a id="quick-telegram" href="https://t.me/+966507166103" target="_blank" rel="noopener noreferrer" class="quick-action-item telegram" title="تواصل عبر تليجرام">
+                    <i class="fab fa-telegram"></i>
+                    <span id="quick-telegram-text">تليجرام</span>
                 </a>
             </div>
 
@@ -98,16 +106,16 @@
                     </button>
                 </div>
 
-                <!-- Website Card -->
-                <div class="detail-card" id="website-card">
-                    <div class="detail-icon web-icon">
-                        <i class="fas fa-globe"></i>
+                <!-- Secondary Email Card -->
+                <div class="detail-card" id="email2-card">
+                    <div class="detail-icon email2-icon">
+                        <i class="fas fa-at"></i>
                     </div>
                     <div class="detail-content">
-                        <span class="detail-label" id="label-website">الموقع الإلكتروني</span>
-                        <a id="website" href="#" target="_blank" class="detail-value ltr"></a>
+                        <span class="detail-label" id="label-email2">البريد الإلكتروني الثاني</span>
+                        <a id="email2" href="mailto:email2@example.com" target="_blank" class="detail-value ltr">email2@example.com</a>
                     </div>
-                    <button class="copy-btn" id="copy-website-btn" onclick="copyText('website-val')" title="نسخ الرابط">
+                    <button class="copy-btn" id="copy-email2-btn" onclick="copyText('email2-val')" title="نسخ البريد الثاني">
                         <i class="far fa-copy"></i>
                     </button>
                 </div>
@@ -119,9 +127,37 @@
                     </div>
                     <div class="detail-content">
                         <span class="detail-label" id="label-whatsapp">الواتساب</span>
-                        <a id="whatsapp" href="https://wa.me/966000000000" target="_blank" class="detail-value ltr">+966000000000</a>
+                        <a id="whatsapp" href="https://wa.me/966000000000" target="_blank" rel="noopener noreferrer" class="detail-value ltr">+966000000000</a>
                     </div>
                     <button class="copy-btn" id="copy-whatsapp-btn" onclick="copyText('whatsapp-val')" title="نسخ الرقم">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+
+                <!-- Instagram Card -->
+                <div class="detail-card" id="instagram-card">
+                    <div class="detail-icon instagram-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="detail-content">
+                        <span class="detail-label" id="label-instagram">انستقرام</span>
+                        <a id="instagram" href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" class="detail-value ltr">@username</a>
+                    </div>
+                    <button class="copy-btn" id="copy-instagram-btn" onclick="copyText('instagram-val')" title="نسخ حساب انستقرام">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+
+                <!-- Telegram Card -->
+                <div class="detail-card" id="telegram-card">
+                    <div class="detail-icon telegram-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <div class="detail-content">
+                        <span class="detail-label" id="label-telegram">تليجرام</span>
+                        <a id="telegram" href="https://t.me/+966507166103" target="_blank" rel="noopener noreferrer" class="detail-value ltr">+966507166103</a>
+                    </div>
+                    <button class="copy-btn" id="copy-telegram-btn" onclick="copyText('telegram-val')" title="نسخ حساب تليجرام">
                         <i class="far fa-copy"></i>
                     </button>
                 </div>

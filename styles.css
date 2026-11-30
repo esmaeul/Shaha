@@ -480,12 +480,14 @@ html[dir="ltr"] .person-title {
 /* Quick Actions Bar */
 .quick-actions-bar {
     display: flex;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 20px;
 }
 
 .quick-action-item {
-    flex: 1;
+    flex: 1 1 calc(33.333% - 8px);
+    min-width: 84px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -515,8 +517,18 @@ html[dir="ltr"] .person-title {
     color: #4361ee;
 }
 
-.quick-action-item.website i {
-    color: var(--text-accent);
+.quick-action-item.email2 i {
+    color: #8b5cf6;
+}
+
+.quick-action-item.instagram i {
+    background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.quick-action-item.telegram i {
+    color: #229ED9;
 }
 
 .quick-action-item:hover {
@@ -581,14 +593,19 @@ html[dir="ltr"] .detail-card:hover {
     color: #4361ee;
 }
 
-.info-icon {
-    background: rgba(123, 44, 191, 0.15);
-    color: #9d4edd;
+.email2-icon {
+    background: rgba(139, 92, 246, 0.15);
+    color: #8b5cf6;
 }
 
-.web-icon {
-    background: rgba(0, 245, 212, 0.15);
-    color: var(--text-accent);
+.instagram-icon {
+    background: rgba(221, 42, 123, 0.15);
+    color: #dd2a7b;
+}
+
+.telegram-icon {
+    background: rgba(34, 158, 217, 0.15);
+    color: #229ED9;
 }
 
 .detail-content {
@@ -946,6 +963,8 @@ html[dir="ltr"] .modal-close {
     }
 
     .quick-action-item {
+        flex: 1 1 calc(33.333% - 8px);
+        min-width: 78px;
         padding: 7px 5px;
         font-size: 0.72rem;
         border-radius: 14px;

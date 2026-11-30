@@ -1,30 +1,36 @@
 {
-    "email": "info@d.sa",
-    "website": "",
+    "email": "t881826@estg.moe.gov.sa",
+    "email2": "Shahaa2013@gmail.com",
     "whatsapp": "+966507166103",
+    "instagram": "@shaha8805",
+    "telegram": "https://t.me/+966507166103",
     "qrCode": "qr-code.png",
     "ar": {
         "pageTitle": "شاهه الدليجان | البطاقة الرقمية",
-        "School": "المتوسطه الأولى تعليم كبيرات بالخبر",
+        "School": "مدرسة متوسطة بالخبر",
         "name": "شاهه الدليجان",
         "title": "معلمة",
         "statusBadge": "بطاقة موثقة",
         "whatsappLabel": "الواتساب",
         "emailLabel": "البريد الإلكتروني الرئيسي",
-        "websiteLabel": "الموقع الإلكتروني",
+        "email2Label": "البريد الإلكتروني الثاني",
+        "instagramLabel": "انستقرام",
+        "telegramLabel": "تليجرام",
         "vcardBtnText": "تحميل vCard",
         "footer": "شاهه الدليجان © 2026 | البطاقة الرقمية"
     },
     "en": {
-        "pageTitle": "Shahaa Al-Dligan | Digital Card",
-        "School": "1st Intermediate School for Adult Education in Khobar",
-        "name": "Shahaa Al-Dligan",
+        "pageTitle": "Shaha El-Dligan | Digital Card",
+        "School": "Middle School In Khobar",
+        "name": "Shaha El-Dligan",
         "title": "Teacher",
         "statusBadge": "Verified Card",
         "whatsappLabel": "WhatsApp",
         "emailLabel": "Primary Email",
-        "websiteLabel": "Website",
+        "email2Label": "Secondary Email",
+        "instagramLabel": "Instagram",
+        "telegramLabel": "Telegram",
         "vcardBtnText": "Save vCard",
-        "footer": "Shahaa Al-Dligan © 2026 | Digital Card"
+        "footer": "Shaha El-Dligan © 2026 | Digital Card"
     }
 }
